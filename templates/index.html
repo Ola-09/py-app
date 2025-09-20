@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>XSS Lab Home</title>
+</head>
+<body>
+  <h1>XSS Teaching Lab</h1>
+  <ul>
+    <li><a href="/reflected?q=Hello">Reflected XSS demo</a></li>
+    <li><a href="/stored">Stored XSS demo</a></li>
+    <li><a href="/dom">DOM XSS demo</a></li>
+    <li><a href="/search?term=test">Contextual XSS (search)</a></li>
+    <li><a href="/protected">Protected example (escaped)</a></li>
+  </ul>
+
+  <h2>Quick payloads</h2>
+  <pre>
+&lt;script&gt;alert('XSS')&lt;/script&gt;
+&lt;img src=x onerror=alert('img-onerror')&gt;
+"&gt;&lt;script&gt;alert('attr')&lt;/script&gt;
+  </pre>
+
+  <p>Run locally only: <strong>http://127.0.0.1:5000/</strong></p>
+</body>
+</html>

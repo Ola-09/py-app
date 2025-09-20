@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Reflected XSS</title></head>
+<body>
+  <h1>Reflected XSS</h1>
+  <form action="/reflected" method="get">
+    <label>Search: <input name="q" value="{{ q }}"></label>
+    <button>Go</button>
+  </form>
+
+  <h2>Unsafe reflection (vulnerable)</h2>
+  <!-- intentionally render unescaped user input into HTML body -->
+  <div id="output">You searched for: {{ q | safe }}</div>
+
+  <h3>Try payloads:</h3>
+  <ul>
+    <li><code>&lt;script&gt;alert('xss')&lt;/script&gt;</code></li>
+    <li><code>&lt;img src=x onerror=alert(1)&gt;</code></li>
+  </ul>
+
+  <p><a href="/">Back</a></p>
+</body></html>

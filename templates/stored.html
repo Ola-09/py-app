@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Stored XSS</title></head>
+<body>
+  <h1>Stored XSS</h1>
+  <form action="/stored" method="post">
+    <label>Name: <input name="name"></label><br>
+    <label>Comment: <textarea name="comment"></textarea></label><br>
+    <button>Post</button>
+  </form>
+
+  <h2>Comments (rendered unsafely)</h2>
+  {% for id, name, comment in comments %}
+    <div class="comment">
+      <strong>{{ name | safe }}</strong> wrote:
+      <div class="cbody">{{ comment | safe }}</div>
+    </div>
+    <hr>
+  {% else %}
+    <p>No comments yet.</p>
+  {% endfor %}
+
+  <p><a href="/">Back</a></p>
+</body></html>
